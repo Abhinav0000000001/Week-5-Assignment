@@ -1,0 +1,154 @@
+-- Creating table by the name of Company_info 1st table
+CREATE TABLE Company_info(
+  Empl_id INT PRIMARY KEY,
+  name VARCHAR(60),
+  Department VARCHAR(60),
+  Location VARCHAR(50),
+  Rating VARCHAR(10),
+  Experience Int
+);
+
+-- Inserting values in the table
+  INSERT INTO Company_info VALUES
+(12345,'Arun Kumar','HR','Mumbai','A',3),
+(98700,'Rajan Singh','SALES','Punjab','B',6),
+(90000,'Varun Sharmna','HR','J&K','C',10),
+(40000,'Anirudh Verma','PROD','HP','A',2),
+(50000,'Nayan Sharma','SALES','NEW DELHI','A',15);
+
+-- Creating table by the name of Credit Balance 2nd table
+CREATE TABLE Credit_info(
+  cl_tid INT PRIMARY KEY,
+  name VARCHAR(60),
+  Type VARCHAR(60),
+  Area VARCHAR(50),
+  Balance INT,
+  Fraud_ind Int
+);
+
+-- Inserting values in the second table
+  INSERT INTO Credit_info VALUES
+(12345,'Arun Kumar','Credit Cards','Mumbai',10000,0),
+(98700,'Rajan Singh','Credit Cards','Punjab',900000,1),
+(90000,'Varun Sharmna','Debit Cards','J&K',700000,0),
+(40000,'Anirudh Verma','Credit Cards','HP',800000,0),
+(50000,'Nayan Sharma','Credit Cards','NEW DELHI',9870999,0);
+
+
+-- Displayting the table
+select 
+         *
+from
+         Company_info;
+
+-- Fetch employee enrolled in HR deparment with A rating
+select 
+         *
+from
+         company_info
+where 
+         upper(Department) ="HR"  and upper(Rating) ="A"
+         ;
+-- Fetch Employee from having rating A or deparment as HR
+select
+        *
+from
+        company_info
+where 
+        upper(Rating) ="A"  or upper(Department) = "HR"
+        ;
+-- Fetch Employee not from HR Department
+select 
+        *
+from
+        company_info
+where
+        not upper(Department) ="HR"
+        ;
+-- Performing airthmetic operation
+select 
+        sum(experience)    as  total_exp
+      , count(*)           as  total_rows
+      , avg(experience)    as  average_exp
+      , max(experience)    as  max_exp
+      , min(experience)    as  min_exp
+from
+        company_info
+        ;
+-- Order by Department in ascending order
+select 
+        *
+from
+        company_info
+order by 
+        department asc
+        ;
+-- Order by deparment ascending and Experience in descending
+select 
+        *
+from
+        company_info
+order by 
+        department asc
+      , experience desc
+      ;
+
+-- Displayting the table
+select 
+         *
+from
+         Credit_info;
+
+-- Fetch customers enrolled having credit cards and balance greater then 50000
+select 
+         *
+from
+         credit_info
+where 
+         upper(Type) ="CREDIT CARDS"  and balance > 50000
+         ;
+-- Fetch Customer having Credit card or from Punjab
+select
+        *
+from
+        credit_info
+where 
+        upper(Type) ="CREDIT CARDS"  or upper(area) = "PUNJAB"
+        ;
+-- Fetch Employee not having credit cards
+select 
+        *
+from
+        credit_info
+where
+        not upper(Type) ="CREDIT CARDS"
+        ;
+-- Performing airthmetic operation
+select 
+        sum(balance)       as  total_balance
+      , count(*)           as  total_rows
+      , avg(balance)       as  average_balance
+      , max(balance)       as  max_balance
+      , min(balance)       as  min_balance
+from
+        credit_info
+        ;
+    
+-- Order by balance in ascending order
+select 
+        *
+from
+        credit_info
+order by 
+        balance asc
+        ;
+
+-- Order by balance ascending and fraud_ind in descending
+select 
+        *
+from
+        credit_info
+order by 
+        balance    asc
+      , Fraud_ind  desc
+      ;

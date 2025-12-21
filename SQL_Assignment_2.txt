@@ -1,0 +1,174 @@
+-- Creating table by the name of Company_info 1st table
+CREATE TABLE Company_info(
+  SSN VARCHAR(60) PRIMARY KEY,
+  Empl_id INT ,
+  name VARCHAR(60),
+  Department VARCHAR(60),
+  Location VARCHAR(50),
+  Rating VARCHAR(10),
+  Experience Int
+);
+
+-- Inserting values in the table
+  INSERT INTO Company_info VALUES
+('1254',12345,'Arun Kumar','HR','Mumbai','A',3),
+('1111',98700,'Rajan Singh','SALES','Punjab','B',6),
+('5620',90000,'Varun Sharmna','HR','J&K','C',10),
+('8888',40000,'Anirudh Verma','PROD','HP','A',2),
+('2458',50000,'Nayan Sharma','SALES','NEW DELHI','A',15);
+
+-- Creating table by the name of Credit Balance 2nd table
+CREATE TABLE Credit_info(
+  SSN VARCHAR(60) PRIMARY KEY,
+  cl_tid INT ,
+  name VARCHAR(60),
+  Type VARCHAR(60),
+  Area VARCHAR(50),
+  Balance INT,
+  Fraud_ind Int
+);
+
+-- Inserting values in the second table
+  INSERT INTO Credit_info VALUES
+('1254',12345,'Arun Kumar','Credit Cards','Mumbai',10000,0),
+('1111',98700,'Rajan Singh','Credit Cards','Punjab',900000,1),
+('5620',90000,'Varun Sharmna','Debit Cards','J&K',700000,0),
+('9999',40000,'Anirudh Verma','Credit Cards','HP',800000,0),
+('2540',50000,'Nayan Sharma','Credit Cards','NEW DELHI',9870999,0);
+
+-- Priting 1st table
+select 
+         *
+from
+        company_info
+        ;
+
+-- Printing 2nd Table
+select 
+         *
+from
+        credit_info
+        ;
+-- Applying Left join 
+select 
+         a.ssn
+       , a.empl_id
+       , a.name
+       , a.department
+       , a.rating
+       , b.type
+       , b.balance
+       , b.fraud_ind
+from
+         company_info   a
+left join
+         credit_info    b
+on 
+         a.ssn = b.ssn
+                  ;
+-- Applying right join
+select 
+         b.ssn
+       , a.empl_id
+       , a.name
+       , a.department
+       , a.rating
+       , b.type
+       , b.balance
+       , b.fraud_ind
+from
+         company_info   a
+right join
+         credit_info    b
+on 
+         a.ssn = b.ssn
+                  ;
+-- Applying inner join
+select 
+         a.ssn
+       , a.empl_id
+       , a.name
+       , a.department
+       , a.rating
+       , b.type
+       , b.balance
+       , b.fraud_ind
+from
+         company_info   a
+       , credit_info    b
+where 
+         a.ssn = b.ssn
+                  ;
+-- Applying Full Join
+select 
+         a.ssn
+       , a.empl_id
+       , a.name
+       , a.department
+       , a.rating
+       , b.type
+       , b.balance
+       , b.fraud_ind
+from
+         company_info   a
+left join
+         credit_info    b
+on 
+         a.ssn = b.ssn
+                  
+       UNION
+select 
+         a.ssn
+       , a.empl_id
+       , a.name
+       , a.department
+       , a.rating
+       , b.type
+       , b.balance
+       , b.fraud_ind
+from
+         company_info   a
+right join
+         credit_info    b
+on 
+         a.ssn = b.ssn
+                  ;
+-- Applying Sub query
+select 
+         *
+from
+         company_info
+where
+         ssn in (select ssn from credit_info)
+         ;
+
+select 
+         *
+from
+         company_info
+where
+         ssn not in (select ssn from credit_info)
+         ;
+-- Using Case Statement 
+select
+         a.ssn
+       , case
+         when a.fraud_ind = 0    then 'NO FRAUD'
+         when a.fraud_ind =1     then 'FRAUD' 
+         end                       as 'FRAUD SIGNAL'  
+from
+         credit_info     a
+         ;
+-- Creating View 
+CREATE VIEW vw_check AS
+SELECT 
+        *
+FROM 
+        company_info
+        ;
+-- Printing view
+select 
+          *
+from
+           vw_check
+           ;
